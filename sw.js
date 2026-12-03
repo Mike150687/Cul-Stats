@@ -5,7 +5,7 @@
 // after next — which looked exactly like "I deployed it and nothing changed".
 // The cache is still there as an offline fallback.
 
-const CACHE = 'gaa-tracker-1796117174';
+const CACHE = 'gaa-tracker-1796140435';
 const ASSETS = [
   './index.html',
   './manifest.json',
