@@ -5,7 +5,7 @@
 // after next — which looked exactly like "I deployed it and nothing changed".
 // The cache is still there as an offline fallback.
 
-const CACHE = 'gaa-tracker-1797252301';
+const CACHE = 'gaa-tracker-1797426082';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -23,7 +23,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== CACHE && k !== 'cul-drills').map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -33,6 +33,7 @@ self.addEventListener('fetch', e => {
   if(e.request.method !== 'GET') return;
 
   const url = e.request.url;
+  if(/\/drills\/[^\/?]+\.webp(\?|$)/i.test(url)){ e.respondWith((async () => { const dc = await caches.open('cul-drills'); const hit = await dc.match(e.request); if(hit) return hit; const net = await fetch(e.request); if(net && net.status === 200) dc.put(e.request, net.clone()); return net; })()); return; }
   const isDoc   = e.request.mode === 'navigate' || /\.html(\?|$)/i.test(url) || /\/$/.test(new URL(url).pathname);
   const isImage = /\.(png|jpg|jpeg|svg|webp)(\?|$)/i.test(url);
   const isMeta  = /manifest\.json(\?|$)/i.test(url);
